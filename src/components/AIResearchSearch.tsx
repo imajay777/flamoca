@@ -26,6 +26,12 @@ const AIResearchSearch: React.FC = () => {
   // Parse Gemini's research-assistant style output
   function parseResearchOutput(text: string) {
     console.log('Raw Gemini response:', text);
+    text = text
+      .replace(/^#{1,6}\s*/gm, '')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/^Introduction\s*:?[\t ]*/i, '')
+      .replace(/^Overview\s*:?[\t ]*/i, '')
+      .trim();
     
     // Try multiple patterns to split out the Sources/References section
     let main, sourcesRaw;

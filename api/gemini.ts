@@ -69,42 +69,64 @@ Citation format: Inline [1], and expanded in a "Sources" section.
 User question: "${query}"`;
 
   try {
-    const geminiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_API_KEY}`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          contents: [
-            { role: 'user', parts: [{ text: researchPrompt }] },
-          ],
-        }),
-      }
-    );
+    let modelCandidates = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
 
-    const contentType = geminiRes.headers.get('content-type');
-    const rawText = await geminiRes.text();
+    try {
+      const listRes = await fetch(`https://generativelanguage.googleapis.com/v1/models?key=${GEMINI_API_KEY}`);
+      if (listRes.ok) {
+        const listData = await listRes.json();
+        const available = (listData.models || [])
+          .filter((model: any) => model.supportedGenerationMethods?.includes('generateContent'))
+          .map((model: any) => model.name?.replace(/^models\//, ''))
+          .filter((name: string | undefined): name is string => !!name && name.includes('flash'));
 
-    if (!geminiRes.ok) {
-      let errorMsg = 'Gemini API error.';
-      try {
-        const errorJson = JSON.parse(rawText);
-        const providerMessage = errorJson.error?.message || '';
-        if (/api key/i.test(providerMessage) && /invalid|expired|restricted/i.test(providerMessage)) {
-          errorMsg = 'Gemini API key is invalid or missing permissions. Verify GEMINI_API_KEY in your local .env or hosting provider environment settings.';
-        } else {
-          errorMsg = providerMessage || errorMsg;
+        if (available.length) {
+          const priority = (name: string) => {
+            if (name.includes('3.5') && name.includes('lite')) return 0;
+            if (name.includes('2.5') && name.includes('lite')) return 1;
+            if (name.includes('3.5')) return 2;
+            if (name.includes('2.5')) return 3;
+            return 4;
+          };
+          modelCandidates = available.sort((a: string, b: string) => priority(a) - priority(b));
         }
-      } catch {
-        errorMsg = rawText || errorMsg;
       }
-      return res.status(geminiRes.status).json({ error: errorMsg });
+    } catch {}
+
+    let geminiRes: Response | null = null;
+    let rawText = '';
+    let lastError = 'Gemini API error.';
+
+    for (const model of modelCandidates) {
+      const candidateRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: researchPrompt }] }],
+            generationConfig: { temperature: 0.2 }
+          })
+        }
+      );
+
+      const candidateText = await candidateRes.text();
+      if (candidateRes.ok) {
+        geminiRes = candidateRes;
+        rawText = candidateText;
+        break;
+      }
+
+      try {
+        const errorJson = JSON.parse(candidateText);
+        lastError = errorJson.error?.message || lastError;
+      } catch {
+        lastError = candidateText || lastError;
+      }
     }
 
-    if (!contentType || !contentType.includes('application/json')) {
-      return res.status(500).json({ error: 'Gemini API did not return JSON.', raw: rawText });
+    if (!geminiRes) {
+      return res.status(502).json({ error: lastError });
     }
 
     const data = JSON.parse(rawText);
