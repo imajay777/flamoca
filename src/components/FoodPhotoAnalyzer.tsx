@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Camera, Upload, X } from 'lucide-react';
 import { FoodEntry, NutritionGoals } from '../types';
 
