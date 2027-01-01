@@ -70,7 +70,7 @@ User question: "${query}"`;
 
   try {
     const geminiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_API_KEY}`,
       {
         method: 'POST',
         headers: {
@@ -91,7 +91,12 @@ User question: "${query}"`;
       let errorMsg = 'Gemini API error.';
       try {
         const errorJson = JSON.parse(rawText);
-        errorMsg = errorJson.error?.message || errorMsg;
+        const providerMessage = errorJson.error?.message || '';
+        if (/api key/i.test(providerMessage) && /invalid|expired|restricted/i.test(providerMessage)) {
+          errorMsg = 'Gemini API key is invalid or missing permissions. Verify GEMINI_API_KEY in your local .env or hosting provider environment settings.';
+        } else {
+          errorMsg = providerMessage || errorMsg;
+        }
       } catch {
         errorMsg = rawText || errorMsg;
       }
@@ -110,4 +115,4 @@ User question: "${query}"`;
   } catch (err: any) {
     return res.status(500).json({ error: err.message || 'Internal server error.' });
   }
-} 
+}
