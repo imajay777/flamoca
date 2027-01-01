@@ -47,7 +47,7 @@ const FoodSearch: React.FC<FoodSearchProps> = ({
   };
 
   return (
-    <div className={`bg-gradient-to-br from-white via-purple-50 to-blue-50 rounded-2xl shadow-2xl p-8 ${className}`}>
+    <div className={`bg-white border border-[#e7e1d8] rounded-sm shadow-[0_16px_40px_rgba(36,21,47,0.07)] p-8 ${className}`}>
       {/* Header Section */}
       <div className="text-center mb-10">
         <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-500 to-blue-600 rounded-full mb-6 shadow-lg">
@@ -133,7 +133,7 @@ const FoodSearch: React.FC<FoodSearchProps> = ({
                 </div>
                 {food.isSuperfood && (
                   <div className="flex items-center justify-center p-2 bg-gradient-to-r from-purple-100 to-pink-100 rounded-lg border border-purple-200">
-                    <span className="text-purple-700 font-bold text-sm">⭐ Superfood</span>
+                    <span className="text-purple-700 font-bold text-sm">Superfood</span>
                   </div>
                 )}
               </div>
@@ -236,7 +236,7 @@ const FoodSearch: React.FC<FoodSearchProps> = ({
               </p>
               {selectedFood.isSuperfood && (
                 <div className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full font-bold text-sm shadow-lg">
-                  ⭐ This is a superfood with enhanced nutritional benefits!
+                  This is a superfood with enhanced nutritional benefits!
                 </div>
               )}
             </div>
@@ -261,4 +261,4 @@ const FoodSearch: React.FC<FoodSearchProps> = ({
   );
 };
 
-export default FoodSearch; 
+export default FoodSearch;

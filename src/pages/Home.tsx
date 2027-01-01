@@ -46,108 +46,71 @@ const Home: React.FC = () => {
       <AIResearchSearch />
       
       {/* Nutrition Tracking CTA */}
-      <section className="py-20 bg-gradient-to-br from-purple-600 via-purple-700 to-blue-600 relative overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }}></div>
-        </div>
-        
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-6">
-              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-              </svg>
+      <section className="py-20 bg-[#24152f]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#d7bddf] mb-4">Daily wellbeing</p>
+              <h2 className="text-4xl md:text-5xl font-semibold text-white mb-5">A considered approach to daily nutrition</h2>
+              <p className="text-lg text-[#d9d2df] leading-relaxed max-w-xl">
+                Record meals, follow your daily balance and build habits with a clear, personal nutrition journal.
+              </p>
+              <Link
+                to="/nutrition"
+                className="mt-8 inline-flex items-center px-7 py-3.5 rounded-xl bg-white text-[#24152f] text-sm font-bold hover:bg-[#f1eaf4] transition"
+              >
+                Open nutrition tracker
+              </Link>
             </div>
-            <h2 className="text-4xl font-bold text-white mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Track Your Daily Nutrition
-            </h2>
-            <p className="text-xl text-purple-100 mb-10 max-w-3xl mx-auto leading-relaxed">
-              Log your meals, monitor your macros, and achieve your health goals with our comprehensive nutrition tracking platform.
-            </p>
-          </div>
-          
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-12">
-            <Link
-              to="/nutrition"
-              className="group inline-flex items-center px-8 py-4 border-2 border-white text-lg font-semibold rounded-full text-white bg-white/10 backdrop-blur-sm hover:bg-white hover:text-purple-700 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
-            >
-              <svg className="w-5 h-5 mr-2 group-hover:animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-              Start Tracking Now
-            </Link>
-          </div>
-          
-          {/* Feature Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105">
-              <div className="flex items-center justify-center w-12 h-12 bg-green-400/20 rounded-lg mb-4 mx-auto">
-                <div className="w-3 h-3 bg-green-400 rounded-full"></div>
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Calorie Counting</h3>
-              <p className="text-purple-100 text-sm">Accurate tracking with our extensive food database</p>
+
+            <div className="grid sm:grid-cols-3 lg:grid-cols-1 gap-3 lg:gap-px">
+              {[
+                ['01', 'Calorie balance', 'Keep an accurate view of your daily intake'],
+                ['02', 'Macro tracking', 'Monitor protein, carbohydrates and fats'],
+                ['03', 'Personal goals', 'Build a routine around your own targets']
+              ].map(([number, title, text]) => (
+                <div key={number} className="bg-[#30203c] p-6 rounded-2xl">
+                  <span className="text-xs tracking-[0.2em] text-[#cfa9d5]">{number}</span>
+                  <h3 className="text-lg font-semibold text-white mt-3">{title}</h3>
+                  <p className="text-sm text-[#d9d2df] mt-2">{text}</p>
+                </div>
+              ))}
             </div>
-            
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105">
-              <div className="flex items-center justify-center w-12 h-12 bg-blue-400/20 rounded-lg mb-4 mx-auto">
-                <div className="w-3 h-3 bg-blue-400 rounded-full"></div>
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Macro Tracking</h3>
-              <p className="text-purple-100 text-sm">Monitor protein, carbs, and fat with precision</p>
-            </div>
-            
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105">
-              <div className="flex items-center justify-center w-12 h-12 bg-yellow-400/20 rounded-lg mb-4 mx-auto">
-                <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Meal Planning</h3>
-              <p className="text-purple-100 text-sm">Plan ahead and stay organized with smart insights</p>
-            </div>
-          </div>
-          
-          {/* Additional Info */}
-          <div className="mt-12 text-center">
-            <p className="text-purple-200 text-sm">
-              ✨ Personalized goals • 📊 Progress tracking • 🎯 Smart insights
-            </p>
           </div>
         </div>
       </section>
 
       {/* Food Database Search */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-[#f4f1eb]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FoodSearch />
         </div>
       </section>
       
       {/* Hero Section */}
-      <section className="relative bg-purple-600 py-20 sm:py-24">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1932&q=80')] bg-cover bg-center opacity-20"></div>
-        </div>
+      <section className="relative bg-[#24152f] py-24 sm:py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?auto=format&fit=crop&w=1932&q=80')] bg-cover bg-center opacity-25"></div>
+        <div className="absolute inset-0 bg-[#24152f]/55"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl" style={{ fontFamily: 'Playfair Display, serif' }}>
-            Discover Nature's Most Powerful Superfoods
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#dbc7e2] mb-5">Natural nutrition, thoughtfully chosen</p>
+          <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[64px] max-w-4xl mx-auto leading-[1.08]">
+            Nature's finest ingredients for everyday wellbeing
           </h1>
-          <p className="mt-6 max-w-2xl mx-auto text-xl text-purple-100">
-            Explore our curated collection of superfoods categorized by health benefits for different parts of your body.
+          <p className="mt-6 max-w-2xl mx-auto text-lg leading-8 text-[#ebe6ed]">
+            Discover a considered collection of superfoods, selected for flavour, nourishment and the role they play in a balanced life.
           </p>
-          <div className="mt-10 flex justify-center">
+          <div className="mt-10 flex flex-col sm:flex-row justify-center gap-3">
             <Link
               to="/categories"
-              className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-purple-700 bg-white hover:bg-purple-50 shadow-md hover:shadow-lg transition-all duration-300"
+              className="inline-flex items-center justify-center px-7 py-3.5 text-sm font-bold text-[#24152f] bg-white hover:bg-[#f4eff6] transition rounded-lg"
             >
-              Explore Categories
+              Explore categories
             </Link>
             <Link
               to="/superfoods"
-              className="ml-4 inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-purple-800 hover:bg-purple-700 shadow-md hover:shadow-lg transition-all duration-300"
+              className="inline-flex items-center justify-center px-7 py-3.5 border border-white/55 text-sm font-bold text-white hover:bg-white/10 transition rounded-lg"
             >
-              View All Superfoods
+              View superfoods
             </Link>
           </div>
         </div>

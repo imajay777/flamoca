@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { logoUrl } from '../assets/logo';
-import { Instagram, Twitter, Facebook } from 'lucide-react';
+import { Instagram } from 'lucide-react';
 
 export default function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [isSubscribing, setIsSubscribing] = useState(false);
   const [subscriptionMessage, setSubscriptionMessage] = useState('');
+  const [logoFailed, setLogoFailed] = useState(false);
   const location = useLocation();
 
   const handleSubscribe = async (e: React.FormEvent) => {
@@ -42,12 +43,21 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Header */}
-      <header className="bg-white shadow-sm">
+      <header className="bg-[#fbfaf7]/95 backdrop-blur-md border-b border-[#e9e4dc] sticky top-0 z-50">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16">
             <div className="flex items-center">
-              <Link to="/" className="flex-shrink-0">
-                <img className="h-16 w-auto" src={logoUrl} alt="Flamoca" />
+              <Link to="/" className="flex-shrink-0 flex items-center min-w-[150px]" aria-label="Flamoca home">
+                {!logoFailed ? (
+                  <img
+                    className="h-12 w-auto max-w-[190px] object-contain object-left"
+                    src={logoUrl}
+                    alt="Flamoca"
+                    onError={() => setLogoFailed(true)}
+                  />
+                ) : (
+                  <span className="brand-serif text-2xl font-semibold text-[#24152f] tracking-[0.08em]">FLAMOCA</span>
+                )}
               </Link>
             </div>
             
@@ -167,7 +177,7 @@ export default function Layout() {
       </main>
       
       {/* Footer */}
-      <footer className="bg-purple-600 text-white">
+      <footer className="bg-[#24152f] text-white">
         <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
@@ -190,17 +200,8 @@ export default function Layout() {
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-wider">Connect With Us</h3>
               <div className="mt-4 flex space-x-6">
-                <a href="#" className="text-purple-100 hover:text-white">
-                  <span className="sr-only">Instagram</span>
+                <a href="https://instagram.com/flamoca_superfoods" target="_blank" rel="noopener noreferrer" className="text-purple-100 hover:text-white" aria-label="Follow Flamoca on Instagram">
                   <Instagram />
-                </a>
-                <a href="#" className="text-purple-100 hover:text-white">
-                  <span className="sr-only">Twitter</span>
-                  <Twitter />
-                </a>
-                <a href="#" className="text-purple-100 hover:text-white">
-                  <span className="sr-only">Facebook</span>
-                  <Facebook />
                 </a>
               </div>
               <div className="mt-8">

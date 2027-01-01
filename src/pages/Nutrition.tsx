@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { UserProfile, NutritionGoals, DailyNutrition } from '../types';
+import { UserProfile, NutritionGoals, DailyNutrition, FoodEntry } from '../types';
 import NutritionTracker from '../components/NutritionTracker';
 import NutritionDashboard from '../components/NutritionDashboard';
 import UserProfileSetup from '../components/UserProfileSetup';
+import FoodPhotoAnalyzer from '../components/FoodPhotoAnalyzer';
 
 const Nutrition: React.FC = () => {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
@@ -80,6 +81,38 @@ const Nutrition: React.FC = () => {
     localStorage.removeItem('flamoca_daily_nutrition');
   };
 
+  const addPhotoAnalyzedMeal = (entry: FoodEntry) => {
+    if (!dailyNutrition) return;
+
+    const updated: DailyNutrition = {
+      ...dailyNutrition,
+      meals: {
+        ...dailyNutrition.meals,
+        [entry.mealType]: [...dailyNutrition.meals[entry.mealType], entry]
+      }
+    };
+
+    Object.values(updated.meals).forEach(mealEntries => {
+      mealEntries.forEach(mealEntry => {
+        const nutrition = mealEntry.estimatedNutrition;
+        if (nutrition) {
+          updated.totals = {
+            ...updated.totals,
+            calories: updated.totals.calories + nutrition.calories,
+            protein: updated.totals.protein + nutrition.protein,
+            carbs: updated.totals.carbs + nutrition.carbs,
+            fat: updated.totals.fat + nutrition.fat,
+            fiber: updated.totals.fiber + nutrition.fiber,
+            sugar: updated.totals.sugar + nutrition.sugar,
+            sodium: updated.totals.sodium + nutrition.sodium
+          };
+        }
+      });
+    });
+
+    updateDailyNutrition(updated);
+  };
+
   if (showProfileSetup) {
     return (
       <div className="min-h-screen bg-gray-50 py-12">
@@ -150,6 +183,9 @@ const Nutrition: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left Column - Nutrition Tracker */}
           <div className="lg:col-span-2">
+            {/* AI Food Photo Analysis */}
+            <FoodPhotoAnalyzer onAddMeal={addPhotoAnalyzedMeal} />
+            
             <NutritionTracker 
               onNutritionUpdate={updateDailyNutrition}
               dailyNutrition={dailyNutrition}

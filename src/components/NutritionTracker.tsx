@@ -86,6 +86,17 @@ const NutritionTracker: React.FC<NutritionTrackerProps> = ({
 
     Object.values(dailyNutrition.meals).forEach(meal => {
       meal.forEach(entry => {
+        if (entry.estimatedNutrition) {
+          totals.calories += entry.estimatedNutrition.calories * entry.multiplier;
+          totals.protein += entry.estimatedNutrition.protein * entry.multiplier;
+          totals.carbs += entry.estimatedNutrition.carbs * entry.multiplier;
+          totals.fat += entry.estimatedNutrition.fat * entry.multiplier;
+          totals.fiber += entry.estimatedNutrition.fiber * entry.multiplier;
+          totals.sugar += entry.estimatedNutrition.sugar * entry.multiplier;
+          totals.sodium += entry.estimatedNutrition.sodium * entry.multiplier;
+          return;
+        }
+
         const food = foods.find(f => f.id === entry.foodId);
         if (food) {
           totals.calories += food.calories * entry.multiplier;
@@ -314,4 +325,4 @@ const NutritionTracker: React.FC<NutritionTrackerProps> = ({
   );
 };
 
-export default NutritionTracker; 
+export default NutritionTracker;

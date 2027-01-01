@@ -1,12 +1,19 @@
 import { useState } from 'react';
 import { Product } from '../types';
 
+const formatINR = (price: number) =>
+  new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0
+  }).format(price);
+
 const products: Product[] = [
   {
     id: 'moringa-powder',
     name: 'Moringa Powder',
     description: 'Premium organic moringa leaf powder, packed with vitamins, minerals, and antioxidants for overall wellness.',
-    price: 18.74,
+    price: 899,
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop',
     category: 'Superfood Powders',
     inStock: true,
@@ -17,7 +24,7 @@ const products: Product[] = [
     id: 'jamun-seed-powder',
     name: 'Jamun Seed Powder',
     description: 'Traditional Ayurvedic remedy made from jamun seeds, known for blood sugar management and digestive health.',
-    price: 14.99,
+    price: 1499,
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop',
     category: 'Ayurvedic Powders',
     inStock: true,
@@ -28,7 +35,7 @@ const products: Product[] = [
     id: 'italian-olive-oil',
     name: 'Italian Extra Virgin Olive Oil',
     description: 'Premium cold-pressed extra virgin olive oil from Italy, perfect for cooking and dressings.',
-    price: 26.24,
+    price: 1299,
     image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&h=400&fit=crop',
     category: 'Oils',
     inStock: true,
@@ -39,7 +46,7 @@ const products: Product[] = [
     id: 'protein-energy-bars',
     name: 'Protein Energy Bars',
     description: 'Nutritious energy bars made with natural ingredients, perfect for on-the-go nutrition.',
-    price: 22.49,
+    price: 799,
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop',
     category: 'Snacks',
     inStock: true,
@@ -50,7 +57,7 @@ const products: Product[] = [
     id: 'mushroom-coffee',
     name: 'Mushroom Coffee Blend',
     description: 'Adaptogenic coffee blend with lion\'s mane, chaga, and reishi mushrooms for focus and immunity.',
-    price: 29.99,
+    price: 1199,
     image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&h=400&fit=crop',
     category: 'Beverages',
     inStock: true,
@@ -61,7 +68,7 @@ const products: Product[] = [
     id: 'matcha-powder',
     name: 'Premium Matcha Powder',
     description: 'High-quality ceremonial grade matcha powder, rich in antioxidants and perfect for traditional tea preparation.',
-    price: 24.99,
+    price: 999,
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop',
     category: 'Superfood Powders',
     inStock: true,
@@ -72,7 +79,7 @@ const products: Product[] = [
     id: 'makhana',
     name: 'Roasted Makhana',
     description: 'Lightly roasted fox nuts (makhana), a nutritious superfood snack that\'s gluten-free and packed with nutrients.',
-    price: 12.74,
+    price: 549,
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop',
     category: 'Snacks',
     inStock: true,
@@ -83,7 +90,7 @@ const products: Product[] = [
     id: 'mocha-strawberry',
     name: 'Strawberry Flavored Mocha',
     description: 'Delicious strawberry-flavored mocha mix, perfect for a healthy and tasty beverage.',
-    price: 12.74,
+    price: 499,
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop',
     category: 'Beverages',
     inStock: true,
@@ -94,7 +101,7 @@ const products: Product[] = [
     id: 'mocha-butterscotch',
     name: 'Butterscotch Flavored Mocha',
     description: 'Creamy butterscotch-flavored mocha mix for a comforting and nutritious drink.',
-    price: 12.74,
+    price: 499,
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop',
     category: 'Beverages',
     inStock: true,
@@ -105,7 +112,7 @@ const products: Product[] = [
     id: 'mocha-caramel',
     name: 'Caramel Flavored Mocha',
     description: 'Indulgent caramel-flavored mocha mix that\'s both delicious and health-conscious.',
-    price: 12.74,
+    price: 499,
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop',
     category: 'Beverages',
     inStock: true,
@@ -116,7 +123,7 @@ const products: Product[] = [
     id: 'mocha-matcha',
     name: 'Matcha Flavored Mocha',
     description: 'Green tea-infused mocha blend combining the benefits of matcha with rich chocolate notes.',
-    price: 14.24,
+    price: 599,
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop',
     category: 'Beverages',
     inStock: true,
@@ -146,15 +153,22 @@ export default function Shop() {
     return Object.values(cart).reduce((sum, qty) => sum + qty, 0);
   };
 
+  const getCartTotal = () => {
+    return products.reduce((total, product) => {
+      return total + product.price * (cart[product.id] || 0);
+    }, 0);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-white shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-purple-600 mb-3">Made for Indian wellness</p>
             <h1 className="text-4xl font-bold text-gray-900 mb-4">Flamoca Superfoods Shop</h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Discover our premium collection of superfood products designed to enhance your wellness journey.
+              Discover premium superfoods, clean nutrition and everyday wellness essentials.
             </p>
           </div>
         </div>
@@ -185,7 +199,7 @@ export default function Shop() {
           <div className="mb-8 bg-purple-50 border border-purple-200 rounded-lg p-4">
             <div className="flex items-center justify-between">
               <span className="text-purple-800 font-medium">
-                Cart: {getTotalItems()} item{getTotalItems() !== 1 ? 's' : ''}
+                Cart: {getTotalItems()} item{getTotalItems() !== 1 ? 's' : ''} • {formatINR(getCartTotal())}
               </span>
               <button className="bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700 transition-colors">
                 View Cart
@@ -214,7 +228,7 @@ export default function Shop() {
               <div className="p-6">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm text-purple-600 font-medium">{product.category}</span>
-                  <span className="text-lg font-bold text-gray-900">£{product.price}</span>
+                  <span className="text-lg font-bold text-gray-900">{formatINR(product.price)}</span>
                 </div>
                 
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">{product.name}</h3>

@@ -3,7 +3,7 @@ import { logoUrl } from '../assets/logo.ts';
 export default function About() {
   return (
     <>
-      <div className="bg-gradient-to-br from-purple-50 via-white to-blue-50 py-16">
+      <div className="bg-[#fbfaf7] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <img src={logoUrl} alt="Flamoca" className="h-20 mx-auto mb-6" />
@@ -11,7 +11,7 @@ export default function About() {
               About Flamoca
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Where AI meets nutrition science for better health outcomes. Discover superfoods, track nutrition, and achieve your health goals with our comprehensive platform.
+              Thoughtfully sourced superfoods, clear nutrition guidance and practical everyday tools for a more balanced life.
             </p>
           </div>
           
@@ -49,9 +49,9 @@ export default function About() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-4 text-center">AI-Powered Research</h3>
+                <h3 className="text-xl font-bold text-gray-900 mb-4 text-center">Superfood Research</h3>
                 <p className="text-gray-600 text-center leading-relaxed">
-                  Get research-backed insights on any food or nutrient using Google's Gemini AI. Our system analyzes scientific papers and provides credible information with proper citations and sources.
+                  Explore clear, research-backed information on foods and nutrients, with references for further reading.
                 </p>
               </div>
 
@@ -114,7 +114,7 @@ export default function About() {
                   <p className="text-purple-100 text-sm">Personalized nutrition goals and progress tracking</p>
                 </div>
                 <div>
-                  <div className="text-4xl mb-2">🔬</div>
+                  <div className="text-4xl mb-2"></div>
                   <h3 className="text-lg font-semibold mb-2">Scientific Accuracy</h3>
                   <p className="text-purple-100 text-sm">Evidence-based information with proper citations</p>
                 </div>

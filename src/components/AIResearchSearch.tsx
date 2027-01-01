@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 
 const CATEGORY_ICONS: Record<string, string> = {
-  'Brain Health': '🧠',
-  'Heart Health': '❤️',
-  'Skin Health': '✨',
-  'Digestive Health': '🍏',
-  'Immune System': '🛡️',
+  'Brain Health': '',
+  'Heart Health': '',
+  'Skin Health': '',
+  'Digestive Health': '',
+  'Immune System': '',
 };
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -310,12 +310,14 @@ const AIResearchSearch: React.FC = () => {
   const parsed = result ? parseResearchOutput(result) : null;
 
   return (
-    <div className="max-w-2xl mx-auto p-6 bg-gradient-to-br from-purple-50 to-green-50 rounded-2xl shadow-lg mb-8 mt-6">
-      <h2 className="text-3xl font-extrabold text-purple-700 mb-6 text-center tracking-tight drop-shadow">Superfood AI Research</h2>
+    <div className="max-w-3xl mx-auto px-5 py-8 md:p-10 bg-[#fbfaf7] border border-[#e7e1d8] rounded-2xl shadow-[0_20px_50px_rgba(36,21,47,0.08)] mb-12 mt-8">
+      <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#7c3aed] text-center mb-3">Nutrition reference</p>
+      <h2 className="text-3xl md:text-4xl font-semibold text-[#24152f] mb-3 text-center">Superfood &amp; Nutrition Research</h2>
+      <p className="text-sm text-[#6f6875] text-center mb-7">Explore ingredients, nutrients and everyday health considerations.</p>
       <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3 mb-6">
         <input
           type="text"
-          className="flex-1 border-2 border-green-400 focus:border-purple-500 rounded-xl px-4 py-3 text-lg shadow-sm focus:outline-none transition"
+          className="flex-1 border border-[#dcd4c8] bg-white rounded-xl px-4 py-3.5 text-base text-[#24152f] focus:border-[#7c3aed] focus:ring-1 focus:ring-[#7c3aed] outline-none transition"
           placeholder="Ask about any food, nutrient, or health benefit..."
           value={query}
           onChange={e => setQuery(e.target.value)}
@@ -323,7 +325,7 @@ const AIResearchSearch: React.FC = () => {
         />
         <button
           type="submit"
-          className="bg-gradient-to-r from-green-500 to-purple-500 text-white px-8 py-3 rounded-xl font-semibold text-lg shadow-md hover:from-green-600 hover:to-purple-600 transition disabled:opacity-60"
+          className="bg-[#24152f] text-white px-8 py-3.5 rounded-xl font-semibold text-base hover:bg-[#7c3aed] transition disabled:opacity-60"
           disabled={loading}
         >
           {loading ? 'Searching...' : 'Search'}
@@ -338,7 +340,7 @@ const AIResearchSearch: React.FC = () => {
               key={idx}
               className={`flex items-center gap-1 px-4 py-1 rounded-full border text-sm font-semibold shadow-sm ${CATEGORY_COLORS[cat] || 'bg-gray-100 text-gray-800 border-gray-300'}`}
             >
-              <span className="text-lg mr-1">{CATEGORY_ICONS[cat] || '🏷️'}</span>
+              <span className="text-lg mr-1">{CATEGORY_ICONS[cat]}</span>
               {cat}
             </span>
           ))}
@@ -447,4 +449,4 @@ const AIResearchSearch: React.FC = () => {
   );
 };
 
-export default AIResearchSearch; 
+export default AIResearchSearch;

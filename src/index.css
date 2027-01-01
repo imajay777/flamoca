@@ -1,7 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: #1f1b24;
+  background: #fbfaf7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #fbfaf7;
+}
+
+h1, h2, h3, .brand-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+::selection {
+  background: #e5d7ef;
+  color: #30203c;
+}
+
+:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .rounded-md {
+    border-radius: 0.75rem;
+  }
+
+  .rounded-lg {
+    border-radius: 1rem;
+  }
+
+  .rounded-xl {
+    border-radius: 1.25rem;
+  }
+
+  .rounded-2xl {
+    border-radius: 1.5rem;
+  }
 }

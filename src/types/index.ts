@@ -90,6 +90,7 @@ export interface FoodEntry {
   multiplier: number; // How many servings
   mealType: 'breakfast' | 'lunch' | 'dinner' | 'snacks';
   timestamp: string;
+  estimatedNutrition?: NutritionGoals;
 }
 
 export interface UserProfile {
